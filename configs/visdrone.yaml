@@ -1,0 +1,17 @@
+# 本地 VisDrone2019-DET 数据集配置（框架下载并转换后的目录结构）
+# path 指向数据集根目录，其下应有 images/train、images/val、labels/train、labels/val
+path: data/VisDrone
+train: images/train
+val: images/val
+test: images/val
+names:
+  0: pedestrian
+  1: people
+  2: bicycle
+  3: car
+  4: van
+  5: truck
+  6: tricycle
+  7: awning-tricycle
+  8: bus
+  9: motor

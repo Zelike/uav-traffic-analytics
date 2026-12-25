@@ -1,0 +1,5 @@
+# 微调前的对比配置：几何设置继承 demo.yaml，模型和类别换成 COCO 预训练权重
+# COCO 类别编号：1 bicycle, 2 car, 3 motorcycle, 5 bus, 7 truck
+extends: demo.yaml
+model: weights/yolo26n.pt
+classes: [1, 2, 3, 5, 7]

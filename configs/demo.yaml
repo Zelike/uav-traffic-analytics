@@ -1,0 +1,53 @@
+# 演示配置：VisDrone 验证集片段 uav0000305_00000_v 的第 0 到 146 帧（无人机悬停俯拍十字路口，1280x720，约 5 秒）
+# 计数线端点和区域顶点均为 0 到 1 的归一化坐标
+model: weights/yolo26n-visdrone.pt
+video: data/demo_uav0000305.mp4
+imgsz: 1280
+tile: false
+conf: 0.4
+iou: 0.5
+device: cpu
+tracker: botsort.yaml
+# 统计的类别（VisDrone 编号）：2 bicycle, 3 car, 4 van, 5 truck, 6 tricycle, 7 awning-tricycle, 8 bus, 9 motor
+classes: [2, 3, 4, 5, 6, 7, 8, 9]
+min_track_frames: 3
+unlock_dist: 20
+line_margin: 0.1
+# 演示片段只有约 5 秒，滞留阈值相应设为 2 秒；实际路口场景建议设为 30 到 60 秒
+dwell:
+  threshold_s: 2
+  max_lost_frames: 10
+# pos 为沿起点到终点方向的正侧（图像坐标下为右侧），neg 为负侧
+lines:
+  - name: N
+    points: [[0.33, 0.15], [0.55, 0.15]]
+    pos: south
+    neg: north
+  - name: S
+    points: [[0.33, 0.85], [0.55, 0.85]]
+    pos: south
+    neg: north
+  - name: W
+    points: [[0.12, 0.25], [0.12, 0.6]]
+    pos: west
+    neg: east
+  - name: E
+    points: [[0.88, 0.25], [0.88, 0.6]]
+    pos: west
+    neg: east
+zones:
+  - name: north_arm
+    points: [[0.34, 0.05], [0.53, 0.05], [0.53, 0.22], [0.34, 0.22]]
+  - name: south_arm
+    points: [[0.34, 0.64], [0.53, 0.64], [0.53, 0.95], [0.34, 0.95]]
+  - name: west_arm
+    points: [[0.02, 0.27], [0.30, 0.27], [0.30, 0.58], [0.02, 0.58]]
+  - name: east_arm
+    points: [[0.66, 0.27], [0.98, 0.27], [0.98, 0.58], [0.66, 0.58]]
+  - name: center
+    points: [[0.34, 0.25], [0.53, 0.25], [0.53, 0.6], [0.34, 0.6]]
+  - name: parking
+    points: [[0.72, 0.6], [0.98, 0.6], [0.98, 0.76], [0.72, 0.76]]
+flow:
+  entries: [north_arm, south_arm, west_arm, east_arm]
+  exits: [north_arm, south_arm, west_arm, east_arm]
